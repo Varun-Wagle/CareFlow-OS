@@ -42,8 +42,10 @@ flowchart LR
 5. **Module 5 — Supply Chain, Bed Turnover & Facility Compliance**
    - Automated par-level inventory replenishment purchase orders, discharge-to-housekeeping (**EVS**) bed sanitization triggers, and continuous cold-chain/utility excursion alerts.
 
-6. **7-Tier Authority & RBAC Matrix (`L10` → `L100`)**
-   - Every view and metric adapts dynamically by clinical/operational authority (from Front Desk Reception & Billing Clerks to Chief Medical Information Officer / Super Admin), masking restricted fields automatically.
+6. **8-Tier Authenticated Authority & RBAC Matrix (`L10` → `L100`)**
+   - Role-verified authentication via email, username, or Patient ID (**MRN**) automatically enforces authority levels—no manual role switching.
+   - Distinct tiers from **Patient Self-Service (`L10`)**, **Front Desk Registrar (`L20`)**, **Billing Specialist (`L30`)**, **Triage Nurse (`L40`)**, **Attending Physician (`L50`)**, and **Facility Ops Admin (`L80`)** up to **CMIO (`L90`)** and **Super Admin (`L100`)**, with hierarchy-enforced user management.
+   - **Patient Portal Auto-Provisioning & Emergency Walk-In Access**: Pre-check-in automatically creates a patient login (emailed via `n8n` with forced password update), while emergency/walk-in patients receive MRN-based credentials manageable from the Front Desk Registrar console and self-service Account page.
 
 ---
 
@@ -51,13 +53,13 @@ flowchart LR
 
 ### Unified Live Operations Command Center (Super Admin vs. Front Desk RBAC)
 
-| CMIO / Super Admin View (`L100`) | Front Desk Authority-Masked View |
+| Super Admin View (`L100`) | Front Desk Authority-Masked View |
 | :---: | :---: |
 | ![Live Dashboard Super Admin](screenshots/02_live_dashboard_super_admin.png) | ![Live Dashboard Front Desk Masked](screenshots/03_live_dashboard_front_desk_masked.png) |
 
 ### System Hub & Authority Matrix
 
-| CareFlow OS System Hub | 7-Tier RBAC Authority Matrix |
+| CareFlow OS System Hub | 8-Tier RBAC Authority Matrix |
 | :---: | :---: |
 | ![System Hub](screenshots/01_system_hub.png) | ![Authority RBAC Matrix](screenshots/12_authority_rbac_matrix.png) |
 
